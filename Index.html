@@ -1,1876 +1,260 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MAS Electronics – Your Trusted Electronics Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mass Electronics | Quality Home Electronics</title>
 
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <meta name="description" content="Mass Electronics - Your trusted electronics store in Abeokuta. Refrigerators, Air Conditioners, TVs, Washing Machines, Generators and more.">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <style>
-        /* ===== RESET & BASE ===== */
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #0a0e27;
-            --secondary: #111638;
-            --accent: #00d4ff;
-            --accent-dim: rgba(0, 212, 255, 0.15);
-            --text-light: #e8edf5;
-            --text-muted: #8892b0;
-            --card-bg: rgba(17, 22, 56, 0.85);
-            --glow: 0 0 30px rgba(0, 212, 255, 0.25);
-            --border-glow: 0 0 15px rgba(0, 212, 255, 0.15);
-            --radius: 16px;
-            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            --whatsapp: #25d366;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--primary);
-            color: var(--text-light);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--primary);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--accent);
-            border-radius: 10px;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* ===== UTILITY ===== */
-        .section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.8rem, 5vw, 3rem);
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .section-sub {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 48px;
-            letter-spacing: 0.5px;
-        }
-
-        .fade-up {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .btn-primary {
-            display: inline-block;
-            padding: 14px 40px;
-            background: var(--accent);
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 1rem;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            letter-spacing: 0.5px;
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
-            background: #00e5ff;
-        }
-
-        .btn-outline {
-            display: inline-block;
-            padding: 14px 40px;
-            background: transparent;
-            color: var(--text-light);
-            font-weight: 600;
-            font-size: 1rem;
-            border-radius: 50px;
-            border: 2px solid var(--accent);
-            cursor: pointer;
-            transition: var(--transition);
-            letter-spacing: 0.5px;
-        }
-
-        .btn-outline:hover {
-            background: var(--accent);
-            color: var(--primary);
-            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
-            transform: scale(1.05);
-        }
-
-        .btn-whatsapp {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 24px;
-            background: var(--whatsapp);
-            color: #fff;
-            font-weight: 700;
-            font-size: 0.85rem;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            letter-spacing: 0.3px;
-            box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
-            width: 100%;
-        }
-
-        .btn-whatsapp:hover {
-            transform: scale(1.04);
-            box-shadow: 0 0 35px rgba(37, 211, 102, 0.5);
-            background: #2ad16e;
-        }
-
-        .btn-whatsapp i {
-            font-size: 1.1rem;
-        }
-
-        /* ===== MUSIC BUTTON ===== */
-        #music-toggle {
-            position: fixed;
-            bottom: 28px;
-            right: 28px;
-            z-index: 9999;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: var(--accent);
-            color: var(--primary);
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #music-toggle:hover {
-            transform: scale(1.12);
-            box-shadow: 0 0 50px rgba(0, 212, 255, 0.7);
-        }
-
-        #music-toggle.paused {
-            background: var(--secondary);
-            color: var(--text-muted);
-            box-shadow: 0 0 20px rgba(136, 146, 176, 0.2);
-        }
-
-        /* ===== HEADER / NAV ===== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 999;
-            padding: 16px 0;
-            background: rgba(10, 14, 39, 0.85);
-            backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(0, 212, 255, 0.08);
-            transition: var(--transition);
-        }
-
-        .navbar .container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: #fff;
-        }
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-        .nav-links a {
-            color: var(--text-muted);
-            transition: var(--transition);
-            position: relative;
-        }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: var(--transition);
-        }
-        .nav-links a:hover {
-            color: #fff;
-        }
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-        }
-        .nav-hamburger span {
-            width: 28px;
-            height: 2.5px;
-            background: var(--text-light);
-            border-radius: 4px;
-            transition: var(--transition);
-        }
-
-        /* ===== HERO ===== */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
-            padding: 120px 24px 80px;
-        }
-
-        .hero-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-            opacity: 0.45;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 30% 30%, rgba(10, 14, 39, 0.7) 0%, rgba(10, 14, 39, 0.92) 100%);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-        }
-
-        .hero-content h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(3.2rem, 12vw, 7rem);
-            font-weight: 900;
-            line-height: 1.05;
-            margin-bottom: 16px;
-            background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: 2px;
-        }
-
-        .hero-content .subtitle {
-            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            letter-spacing: 4px;
-            font-weight: 300;
-        }
-
-        .hero-btns {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 18px;
-        }
-
-        .hero-badge {
-            margin-top: 40px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 32px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-        .hero-badge i {
-            color: var(--accent);
-            margin-right: 6px;
-        }
-
-        /* ===== STORE INFO CARD ===== */
-        .store-info-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 32px 36px;
-            border: 1px solid rgba(0, 212, 255, 0.1);
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 24px;
-            align-items: center;
-            margin-top: -40px;
-            position: relative;
-            z-index: 3;
-            backdrop-filter: blur(12px);
-            box-shadow: var(--glow);
-        }
-
-        .store-info-card .info-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .store-info-card .info-item i {
-            font-size: 1.6rem;
-            color: var(--accent);
-            width: 40px;
-            text-align: center;
-        }
-
-        .store-info-card .info-item .label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .store-info-card .info-item .value {
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .store-info-card .info-item .value .stars {
-            color: #f5b342;
-            font-size: 0.9rem;
-        }
-
-        .store-info-card .info-item .value .rating-count {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            font-weight: 400;
-        }
-
-        .store-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.85rem;
-        }
-
-        .store-status.closed {
-            background: rgba(255, 107, 107, 0.15);
-            color: #ff6b6b;
-            border: 1px solid rgba(255, 107, 107, 0.2);
-        }
-
-        .store-status.open {
-            background: rgba(46, 204, 113, 0.15);
-            color: #2ecc71;
-            border: 1px solid rgba(46, 204, 113, 0.2);
-        }
-
-        .store-status i {
-            font-size: 0.7rem;
-        }
-
-        /* ===== SECTION ===== */
-        section {
-            padding: 80px 0;
-        }
-
-        /* ===== PRODUCT GRID ===== */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 32px;
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 24px 20px 28px;
-            border: 1px solid rgba(0, 212, 255, 0.06);
-            transition: var(--transition);
-            backdrop-filter: blur(4px);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: conic-gradient(from 0deg, transparent, rgba(0, 212, 255, 0.03), transparent, rgba(0, 212, 255, 0.03), transparent);
-            animation: rotateGlow 20s linear infinite;
-            opacity: 0;
-            transition: opacity 0.6s;
-        }
-
-        .product-card:hover::before {
-            opacity: 1;
-        }
-
-        @keyframes rotateGlow {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        .product-card:hover {
-            transform: translateY(-10px) scale(1.01);
-            border-color: rgba(0, 212, 255, 0.25);
-            box-shadow: var(--glow);
-        }
-
-        .product-card .img-wrap {
-            width: 100%;
-            aspect-ratio: 4/3;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 16px;
-            background: var(--secondary);
-            position: relative;
-        }
-
-        .product-card .img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .product-card:hover .img-wrap img {
-            transform: scale(1.06);
-        }
-
-        .product-card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .product-card .price {
-            color: var(--accent);
-            font-weight: 700;
-            font-size: 1.2rem;
-            margin-bottom: 6px;
-        }
-
-        .product-card .desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 16px;
-            flex: 1;
-        }
-
-        .product-card .badge {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: var(--accent);
-            color: var(--primary);
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 4px 14px;
-            border-radius: 50px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            z-index: 2;
-        }
-
-        .product-card .badge.deal {
-            background: #ff6b6b;
-            color: #fff;
-        }
-
-        .product-card .badge.hot {
-            background: #ff9f43;
-            color: #fff;
-        }
-
-        .product-card .badge.new {
-            background: #2ecc71;
-            color: #fff;
-        }
-
-        .product-card .badge.premium {
-            background: #a29bfe;
-            color: #fff;
-        }
-
-        .product-card .badge.promo {
-            background: #fd79a8;
-            color: #fff;
-        }
-
-        /* ===== SOCIAL POSTS ===== */
-        .posts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 28px;
-        }
-
-        .post-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 24px 26px;
-            border: 1px solid rgba(0, 212, 255, 0.06);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .post-card:hover {
-            border-color: rgba(0, 212, 255, 0.2);
-            transform: translateY(-4px);
-            box-shadow: var(--border-glow);
-        }
-
-        .post-card .post-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .post-card .post-header .platform {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            padding: 4px 14px;
-            border-radius: 50px;
-        }
-
-        .post-card .post-header .platform.facebook {
-            background: rgba(24, 119, 242, 0.15);
-            color: #1877f2;
-        }
-
-        .post-card .post-header .platform.instagram {
-            background: rgba(228, 64, 95, 0.15);
-            color: #e4405f;
-        }
-
-        .post-card .post-header .platform i {
-            font-size: 1rem;
-        }
-
-        .post-card .post-header .time {
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            margin-left: auto;
-            white-space: nowrap;
-        }
-
-        .post-card .post-content {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            line-height: 1.7;
-            flex: 1;
-        }
-
-        .post-card .post-content .read-more {
-            color: var(--accent);
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .post-card .post-footer {
-            margin-top: 14px;
-            display: flex;
-            gap: 16px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding-top: 14px;
-        }
-
-        .post-card .post-footer i {
-            margin-right: 4px;
-        }
-
-        /* ===== REVIEWS ===== */
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 28px;
-        }
-
-        .review-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 28px 24px;
-            border: 1px solid rgba(0, 212, 255, 0.06);
-            transition: var(--transition);
-        }
-
-        .review-card:hover {
-            border-color: rgba(0, 212, 255, 0.2);
-            transform: translateY(-6px);
-            box-shadow: var(--border-glow);
-        }
-
-        .review-card .stars {
-            color: #f5b342;
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-        }
-
-        .review-card p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            font-style: italic;
-        }
-
-        .review-card .author {
-            font-weight: 600;
-            color: #fff;
-        }
-
-        /* ===== CONTACT / MAP ===== */
-        .contact-wrap {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: start;
-        }
-
-        .contact-form {
-            background: var(--card-bg);
-            padding: 36px 32px;
-            border-radius: var(--radius);
-            border: 1px solid rgba(0, 212, 255, 0.06);
-        }
-
-        .contact-form h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.4rem;
-            margin-bottom: 8px;
-        }
-
-        .contact-form p {
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 14px 18px;
-            margin-bottom: 16px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(10, 14, 39, 0.6);
-            color: var(--text-light);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            transition: var(--transition);
-        }
-
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
-        }
-
-        .contact-form textarea {
-            min-height: 130px;
-            resize: vertical;
-        }
-
-        .contact-form .btn-primary {
-            width: 100%;
-            text-align: center;
-        }
-
-        .map-wrap {
-            border-radius: var(--radius);
-            overflow: hidden;
-            border: 1px solid rgba(0, 212, 255, 0.06);
-            height: 100%;
-            min-height: 380px;
-            background: var(--secondary);
-        }
-
-        .map-wrap iframe {
-            width: 100%;
-            height: 100%;
-            min-height: 380px;
-            border: 0;
-            filter: invert(0.9) hue-rotate(180deg) saturate(0.6);
-        }
-
-        /* ===== SOCIAL LINKS ===== */
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin: 32px 0 16px;
-            flex-wrap: wrap;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: var(--card-bg);
-            color: var(--text-muted);
-            font-size: 1.5rem;
-            transition: var(--transition);
-            border: 1px solid rgba(0, 212, 255, 0.06);
-        }
-
-        .social-links a:hover {
-            color: #fff;
-            background: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
-            border-color: var(--accent);
-        }
-
-        .social-links a.facebook:hover {
-            background: #1877f2;
-            border-color: #1877f2;
-        }
-
-        .social-links a.instagram:hover {
-            background: #e4405f;
-            border-color: #e4405f;
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            background: #050816;
-            padding: 48px 0 28px;
-            border-top: 1px solid rgba(0, 212, 255, 0.06);
-        }
-
-        footer .container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        footer .logo {
-            font-size: 1.8rem;
-            margin-bottom: 12px;
-        }
-
-        footer .footer-nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 24px;
-            margin: 16px 0 24px;
-        }
-
-        footer .footer-nav a {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            transition: var(--transition);
-        }
-
-        footer .footer-nav a:hover {
-            color: var(--accent);
-        }
-
-        footer .copy {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-        }
-        footer .copy span {
-            color: var(--accent);
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 992px) {
-            .contact-wrap {
-                grid-template-columns: 1fr;
-            }
-            .map-wrap {
-                min-height: 300px;
-            }
-            .map-wrap iframe {
-                min-height: 300px;
-            }
-            .store-info-card {
-                grid-template-columns: 1fr 1fr;
-                padding: 24px 20px;
-                margin-top: -20px;
-            }
-            .posts-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 75%;
-                max-width: 320px;
-                height: 100vh;
-                background: var(--secondary);
-                flex-direction: column;
-                padding: 80px 32px 40px;
-                gap: 20px;
-                transition: var(--transition);
-                border-left: 1px solid rgba(0, 212, 255, 0.08);
-                box-shadow: -10px 0 50px rgba(0, 0, 0, 0.6);
-            }
-
-            .nav-links.open {
-                right: 0;
-            }
-
-            .nav-hamburger {
-                display: flex;
-                z-index: 1000;
-            }
-
-            .nav-hamburger.open span:nth-child(1) {
-                transform: rotate(45deg) translate(5px, 5px);
-            }
-            .nav-hamburger.open span:nth-child(2) {
-                opacity: 0;
-            }
-            .nav-hamburger.open span:nth-child(3) {
-                transform: rotate(-45deg) translate(5px, -5px);
-            }
-
-            .hero-content h1 {
-                font-size: clamp(2.6rem, 10vw, 4rem);
-            }
-            .hero-badge {
-                gap: 16px;
-                font-size: 0.8rem;
-            }
-            .product-grid {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-                gap: 20px;
-            }
-            .reviews-grid {
-                grid-template-columns: 1fr;
-            }
-            .posts-grid {
-                grid-template-columns: 1fr;
-            }
-            section {
-                padding: 56px 0;
-            }
-            .contact-form {
-                padding: 24px 18px;
-            }
-            .store-info-card {
-                grid-template-columns: 1fr;
-                gap: 16px;
-                padding: 20px 16px;
-                margin-top: -10px;
-            }
-            .store-info-card .info-item {
-                gap: 10px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .product-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 14px;
-            }
-            .product-card {
-                padding: 16px 12px 20px;
-            }
-            .product-card h3 {
-                font-size: 0.95rem;
-            }
-            .product-card .price {
-                font-size: 1rem;
-            }
-            .product-card .desc {
-                font-size: 0.75rem;
-            }
-            .product-card .btn-whatsapp {
-                font-size: 0.7rem;
-                padding: 8px 12px;
-            }
-            .product-card .btn-whatsapp i {
-                font-size: 0.9rem;
-            }
-            .hero-content h1 {
-                font-size: 2.4rem;
-            }
-            .btn-primary,
-            .btn-outline {
-                padding: 12px 28px;
-                font-size: 0.9rem;
-            }
-            #music-toggle {
-                width: 48px;
-                height: 48px;
-                font-size: 1.2rem;
-                right: 16px;
-                bottom: 20px;
-            }
-            .section-title {
-                font-size: 1.6rem;
-            }
-            .social-links a {
-                width: 44px;
-                height: 44px;
-                font-size: 1.2rem;
-            }
-            .post-card {
-                padding: 18px 16px;
-            }
-            .post-card .post-content {
-                font-size: 0.85rem;
-            }
-        }
-
-        /* ===== OVERLAY ===== */
-        .nav-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 998;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s;
-        }
-
-        .nav-overlay.open {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        /* ===== PROMO BANNER ===== */
-        .promo-banner {
-            background: linear-gradient(135deg, #fd79a8, #e84393);
-            padding: 14px 24px;
-            text-align: center;
-            font-weight: 700;
-            font-size: 0.95rem;
-            border-radius: var(--radius);
-            margin-bottom: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            color: #fff;
-        }
-
-        .promo-banner i {
-            font-size: 1.2rem;
-        }
-
-        .promo-banner span {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 16px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-        }
-    </style>
 </head>
+
 <body>
 
-    <!-- ===== NAVBAR ===== -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <a href="#" class="logo">MAS<span>.</span></a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#blenders">Blenders</a></li>
-                <li><a href="#fans">Solar Fans</a></li>
-                <li><a href="#cameras">Security</a></li>
-                <li><a href="#power">Power Banks</a></li>
-                <li><a href="#kitchen">Kitchen</a></li>
-                <li><a href="#deals">Deals</a></li>
-                <li><a href="#posts">Updates</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+<!--================ NAVIGATION ================-->
 
-    <div class="nav-overlay" id="navOverlay"></div>
+<header>
 
-    <!-- ===== MUSIC TOGGLE ===== -->
-    <button id="music-toggle" class="paused" aria-label="Toggle background music">
-        <i class="fas fa-music"></i>
-    </button>
+<nav class="navbar">
 
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="home">
-        <video class="hero-video" autoplay muted loop playsinline>
-            <source src="https://cdn.pixabay.com/video/2023/05/18/163915-831250873_large.mp4" type="video/mp4" />
-            <source src="https://cdn.pixabay.com/video/2023/06/20/169919-840340547_large.mp4" type="video/mp4" />
-        </video>
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1>MAS Electronics</h1>
-            <p class="subtitle">Your Trusted Electronics Store</p>
-            <div class="hero-btns">
-                <a href="#blenders" class="btn-primary"><i class="fas fa-shopping-bag" style="margin-right:10px;"></i>Shop Now</a>
-                <a href="#contact" class="btn-outline"><i class="fas fa-envelope" style="margin-right:10px;"></i>Contact Us</a>
-            </div>
-            <div class="hero-badge">
-                <span><i class="fas fa-phone"></i> 0803 675 8595</span>
-                <span><i class="fas fa-map-marker-alt"></i> Sapon, Abẹ́òkúta</span>
-                <span><i class="fas fa-star" style="color:#f5b342;"></i> 4.6 ★ (11 reviews)</span>
-            </div>
-        </div>
-    </section>
+<div class="logo">
 
-    <!-- ===== STORE INFO CARD ===== -->
-    <div class="container" style="margin-top:-30px; position:relative; z-index:3;">
-        <div class="store-info-card fade-up">
-            <div class="info-item">
-                <i class="fas fa-store"></i>
-                <div>
-                    <div class="label">Status</div>
-                    <div class="value"><span class="store-status closed"><i class="fas fa-circle"></i> Closed · Opens 8 am</span></div>
-                </div>
-            </div>
-            <div class="info-item">
-                <i class="fas fa-map-pin"></i>
-                <div>
-                    <div class="label">Address</div>
-                    <div class="value" style="font-size:0.85rem; line-height:1.4;">Store 1, Bus Stop, opposite flyover, Sapon, Ago-Oko, Ake, Abẹ́òkúta 110101</div>
-                </div>
-            </div>
-            <div class="info-item">
-                <i class="fas fa-phone"></i>
-                <div>
-                    <div class="label">Call / WhatsApp</div>
-                    <div class="value">0803 675 8595</div>
-                </div>
-            </div>
-            <div class="info-item">
-                <i class="fas fa-star"></i>
-                <div>
-                    <div class="label">Rating</div>
-                    <div class="value"><span class="stars">★★★★★</span> 4.6 <span class="rating-count">(11 reviews)</span></div>
-                </div>
-            </div>
-        </div>
-    </div>
+<img src="assets/images/logo.png" alt="Mass Electronics Logo">
 
-    <!-- ===== PROMO BANNER ===== -->
-    <section style="padding: 20px 0 0 0;">
-        <div class="container">
-            <div class="promo-banner fade-up">
-                <i class="fas fa-tags"></i>
-                🎉 Ileya Premium Promo – 5% OFF on any purchase!
-                <span>Until June 15, 2026</span>
-                <a href="https://wa.me/2348036758595?text=I%20want%20to%20claim%20the%205%25%20promo!" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700;">Claim Now →</a>
-            </div>
-        </div>
-    </section>
+<h2>Mass Electronics</h2>
 
-    <!-- ===== BLENDERS & GRINDERS ===== -->
-    <section id="blenders">
-        <div class="container">
-            <h2 class="section-title fade-up">Blenders &amp; Grinders</h2>
-            <p class="section-sub fade-up">Powerful kitchen companions for daily grinding and blending.</p>
-            <div class="product-grid">
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/blender1/400/300" alt="Mewe 450W Blender" loading="lazy" /></div>
-                    <h3>Mewe 450W Blender</h3>
-                    <div class="price">₦45,000</div>
-                    <div class="desc">450W motor, perfect for smoothies, grinding pepper &amp; spices</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Mewe%20450W%20Blender%20(%E2%82%A645%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge hot">Hot</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/blender2/400/300" alt="Power Grinder 600W" loading="lazy" /></div>
-                    <h3>Power Grinder 600W</h3>
-                    <div class="price">₦38,000</div>
-                    <div class="desc">Heavy-duty grinding for dry and wet ingredients</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Power%20Grinder%20600W%20(%E2%82%A638%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/blender3/400/300" alt="Multi-Purpose Blender" loading="lazy" /></div>
-                    <h3>Multi-Purpose Blender</h3>
-                    <div class="price">₦52,000</div>
-                    <div class="desc">3-in-1 blending, grinding &amp; juicing, stainless steel blades</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Multi-Purpose%20Blender%20(%E2%82%A652%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge new">New</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/blender4/400/300" alt="Compact Grinder" loading="lazy" /></div>
-                    <h3>Compact Grinder 300W</h3>
-                    <div class="price">₦28,000</div>
-                    <div class="desc">Perfect for spices, coffee beans, and small batches</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Compact%20Grinder%20300W%20(%E2%82%A628%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/blender5/400/300" alt="Commercial Blender" loading="lazy" /></div>
-                    <h3>Commercial Blender 1000W</h3>
-                    <div class="price">₦78,000</div>
-                    <div class="desc">Heavy-duty, large capacity, perfect for businesses</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Commercial%20Blender%201000W%20(%E2%82%A678%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge premium">Premium</span>
-                </div>
-            </div>
-        </div>
-    </section>
+</div>
 
-    <!-- ===== SOLAR FANS & COOLING ===== -->
-    <section id="fans" style="background:var(--secondary);">
-        <div class="container">
-            <h2 class="section-title fade-up">Solar Fans &amp; Cooling</h2>
-            <p class="section-sub fade-up">Beat the heat with reliable solar-powered cooling.</p>
-            <div class="product-grid">
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/fan1/400/300" alt="Leku Solar Standing Fan" loading="lazy" /></div>
-                    <h3>Leku Solar Standing Fan</h3>
-                    <div class="price">₦120,000</div>
-                    <div class="desc">Solar-powered, powerful airflow, perfect for home &amp; shop</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Leku%20Solar%20Standing%20Fan%20(%E2%82%A6120%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge hot">Hot</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/fan2/400/300" alt="Solar Ceiling Fan" loading="lazy" /></div>
-                    <h3>Solar Ceiling Fan 56"</h3>
-                    <div class="price">₦95,000</div>
-                    <div class="desc">Energy-efficient, quiet operation, solar-ready</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Solar%20Ceiling%20Fan%2056%22%20(%E2%82%A695%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/fan3/400/300" alt="Portable Solar Fan" loading="lazy" /></div>
-                    <h3>Portable Solar Fan</h3>
-                    <div class="price">₦68,000</div>
-                    <div class="desc">Compact, rechargeable, ideal for outdoor use</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Portable%20Solar%20Fan%20(%E2%82%A668%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge new">New</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/fan4/400/300" alt="Heavy-Duty Standing Fan" loading="lazy" /></div>
-                    <h3>Heavy-Duty Standing Fan</h3>
-                    <div class="price">₦45,000</div>
-                    <div class="desc">18" metal blades, 3-speed, tilt adjustment</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Heavy-Duty%20Standing%20Fan%20(%E2%82%A645%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/fan5/400/300" alt="Solar Wall Fan" loading="lazy" /></div>
-                    <h3>Solar Wall Fan</h3>
-                    <div class="price">₦78,000</div>
-                    <div class="desc">Wall-mounted, solar-powered, 20W panel included</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Solar%20Wall%20Fan%20(%E2%82%A678%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge premium">Premium</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<ul class="nav-links">
 
-    <!-- ===== SECURITY CAMERAS ===== -->
-    <section id="cameras">
-        <div class="container">
-            <h2 class="section-title fade-up">Security Cameras</h2>
-            <p class="section-sub fade-up">Smart, solar-powered surveillance for 24/7 protection.</p>
-            <div class="product-grid">
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/cam1/400/300" alt="Solar Security Camera" loading="lazy" /></div>
-                    <h3>Solar Security Camera</h3>
-                    <div class="price">₦185,000</div>
-                    <div class="desc">1080p, night vision, solar panel included, 24/7 monitoring</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Solar%20Security%20Camera%20(%E2%82%A6185%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge hot">Hot</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/cam2/400/300" alt="4K Outdoor Camera" loading="lazy" /></div>
-                    <h3>4K Outdoor Camera</h3>
-                    <div class="price">₦220,000</div>
-                    <div class="desc">4K UHD, weatherproof, motion detection, two-way audio</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%204K%20Outdoor%20Camera%20(%E2%82%A6220%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge premium">Premium</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/cam3/400/300" alt="Wireless IP Camera" loading="lazy" /></div>
-                    <h3>Wireless IP Camera</h3>
-                    <div class="price">₦150,000</div>
-                    <div class="desc">1080p, pan-tilt, solar compatible, remote access</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Wireless%20IP%20Camera%20(%E2%82%A6150%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/cam4/400/300" alt="Indoor Security Camera" loading="lazy" /></div>
-                    <h3>Indoor Security Camera</h3>
-                    <div class="price">₦95,000</div>
-                    <div class="desc">360° rotation, night vision, AI motion detection</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Indoor%20Security%20Camera%20(%E2%82%A695%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge new">New</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/cam5/400/300" alt="Solar CCTV Kit" loading="lazy" /></div>
-                    <h3>Solar CCTV Kit</h3>
-                    <div class="price">₦380,000</div>
-                    <div class="desc">4-camera system, solar panels, 1TB storage, 24/7 recording</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Solar%20CCTV%20Kit%20(%E2%82%A6380%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge deal">Bundle</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<li><a href="index.html" class="active">Home</a></li>
 
-    <!-- ===== POWER BANKS & POWER SOLUTIONS ===== -->
-    <section id="power" style="background:var(--secondary);">
-        <div class="container">
-            <h2 class="section-title fade-up">Power Banks &amp; Power Solutions</h2>
-            <p class="section-sub fade-up">Stay powered up anywhere, anytime.</p>
-            <div class="product-grid">
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/power1/400/300" alt="iTel PowerTank 500W" loading="lazy" /></div>
-                    <h3>iTel PowerTank 500W</h3>
-                    <div class="price">₦320,000</div>
-                    <div class="desc">Portable power station, 500W, multiple outputs, solar ready</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20iTel%20PowerTank%20500W%20(%E2%82%A6320%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge hot">Hot</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/power2/400/300" alt="200W Power Station" loading="lazy" /></div>
-                    <h3>200W Power Station</h3>
-                    <div class="price">₦145,000</div>
-                    <div class="desc">Compact, 200W, USB-C &amp; AC outlets, portable</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20200W%20Power%20Station%20(%E2%82%A6145%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/power3/400/300" alt="100W Solar Power Bank" loading="lazy" /></div>
-                    <h3>100W Solar Power Bank</h3>
-                    <div class="price">₦85,000</div>
-                    <div class="desc">100W output, solar charging, rugged design</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20100W%20Solar%20Power%20Bank%20(%E2%82%A685%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge new">New</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/power4/400/300" alt="300W Portable Generator" loading="lazy" /></div>
-                    <h3>300W Portable Generator</h3>
-                    <div class="price">₦210,000</div>
-                    <div class="desc">300W, silent, lithium battery, solar panel compatible</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20300W%20Portable%20Generator%20(%E2%82%A6210%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/power5/400/300" alt="Solar Battery Bank" loading="lazy" /></div>
-                    <h3>Solar Battery Bank 12V</h3>
-                    <div class="price">₦170,000</div>
-                    <div class="desc">12V 100Ah, deep-cycle, perfect for solar setups</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Solar%20Battery%20Bank%2012V%20(%E2%82%A6170%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge premium">Premium</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<li><a href="products.html">Products</a></li>
 
-    <!-- ===== KITCHEN APPLIANCES ===== -->
-    <section id="kitchen">
-        <div class="container">
-            <h2 class="section-title fade-up">Kitchen Appliances</h2>
-            <p class="section-sub fade-up">Upgrade your kitchen with quality appliances.</p>
-            <div class="product-grid">
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/kitchen1/400/300" alt="Gas Cooker 4-Burner" loading="lazy" /></div>
-                    <h3>Gas Cooker 4-Burner</h3>
-                    <div class="price">₦280,000</div>
-                    <div class="desc">Stainless steel, 4 burners, oven, safety features</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Gas%20Cooker%204-Burner%20(%E2%82%A6280%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge hot">Hot</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/kitchen2/400/300" alt="Chest Freezer 200L" loading="lazy" /></div>
-                    <h3>Chest Freezer 200L</h3>
-                    <div class="price">₦350,000</div>
-                    <div class="desc">200L capacity, energy-efficient, quiet compressor</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Chest%20Freezer%20200L%20(%E2%82%A6350%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/kitchen3/400/300" alt="Double Door Fridge" loading="lazy" /></div>
-                    <h3>Double Door Fridge 300L</h3>
-                    <div class="price">₦420,000</div>
-                    <div class="desc">300L, double door, frost-free, inverter tech</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Double%20Door%20Fridge%20300L%20(%E2%82%A6420%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge premium">Premium</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/kitchen4/400/300" alt="Electric Kettle 1.7L" loading="lazy" /></div>
-                    <h3>Electric Kettle 1.7L</h3>
-                    <div class="price">₦25,000</div>
-                    <div class="desc">Stainless steel, rapid boil, auto shut-off</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Electric%20Kettle%201.7L%20(%E2%82%A625%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge new">New</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/kitchen5/400/300" alt="Air Fryer 5.5L" loading="lazy" /></div>
-                    <h3>Air Fryer 5.5L</h3>
-                    <div class="price">₦65,000</div>
-                    <div class="desc">Oil-free frying, 5.5L capacity, digital controls</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Air%20Fryer%205.5L%20(%E2%82%A665%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                </div>
-            </div>
-        </div>
-    </section>
+<li><a href="about.html">About</a></li>
 
-    <!-- ===== SPECIAL DEALS ===== -->
-    <section id="deals" style="background:var(--secondary);">
-        <div class="container">
-            <h2 class="section-title fade-up">🔥 Special Deals</h2>
-            <p class="section-sub fade-up">Limited-time offers you can't miss.</p>
-            <div class="product-grid">
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/deal1/400/300" alt="Blender + Grinder Combo" loading="lazy" /></div>
-                    <h3>Blender + Grinder Combo</h3>
-                    <div class="price" style="color:#ff6b6b;">₦65,000 <span style="text-decoration:line-through;color:var(--text-muted);font-size:0.8rem;margin-left:8px;">₦85,000</span></div>
-                    <div class="desc">450W blender + 300W grinder – perfect kitchen set</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Blender%20%2B%20Grinder%20Combo%20(%E2%82%A665%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge deal">-23%</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/deal2/400/300" alt="Solar Fan + Panel Bundle" loading="lazy" /></div>
-                    <h3>Solar Fan + Panel Bundle</h3>
-                    <div class="price" style="color:#ff6b6b;">₦150,000 <span style="text-decoration:line-through;color:var(--text-muted);font-size:0.8rem;margin-left:8px;">₦190,000</span></div>
-                    <div class="desc">Solar standing fan + 50W solar panel included</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Solar%20Fan%20%2B%20Panel%20Bundle%20(%E2%82%A6150%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge deal">-21%</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/deal3/400/300" alt="Security Camera Kit" loading="lazy" /></div>
-                    <h3>Security Camera Kit</h3>
-                    <div class="price" style="color:#ff6b6b;">₦320,000 <span style="text-decoration:line-through;color:var(--text-muted);font-size:0.8rem;margin-left:8px;">₦410,000</span></div>
-                    <div class="desc">2 cameras + solar panels + 1TB DVR</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Security%20Camera%20Kit%20(%E2%82%A6320%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge deal">-22%</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/deal4/400/300" alt="Power Station + Solar Panel" loading="lazy" /></div>
-                    <h3>Power Station + Solar Panel</h3>
-                    <div class="price" style="color:#ff6b6b;">₦400,000 <span style="text-decoration:line-through;color:var(--text-muted);font-size:0.8rem;margin-left:8px;">₦510,000</span></div>
-                    <div class="desc">500W power station + 100W solar panel</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Power%20Station%20%2B%20Solar%20Panel%20(%E2%82%A6400%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge deal">-22%</span>
-                </div>
-                <div class="product-card fade-up">
-                    <div class="img-wrap"><img src="https://picsum.photos/seed/deal5/400/300" alt="Gas Cooker + Freezer" loading="lazy" /></div>
-                    <h3>Gas Cooker + Freezer</h3>
-                    <div class="price" style="color:#ff6b6b;">₦580,000 <span style="text-decoration:line-through;color:var(--text-muted);font-size:0.8rem;margin-left:8px;">₦720,000</span></div>
-                    <div class="desc">4-burner cooker + 200L chest freezer</div>
-                    <a href="https://wa.me/2348036758595?text=I%20want%20to%20purchase%20Gas%20Cooker%20%2B%20Freezer%20(%E2%82%A6580%2C000)" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Purchase Now</a>
-                    <span class="badge deal">-19%</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<li><a href="gallery.html">Gallery</a></li>
 
-    <!-- ===== SOCIAL MEDIA UPDATES ===== -->
-    <section id="posts">
-        <div class="container">
-            <h2 class="section-title fade-up">📱 Social Media Updates</h2>
-            <p class="section-sub fade-up">Latest posts from MAS Electronics.</p>
-            <div class="posts-grid">
-                <!-- Post 1 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform instagram"><i class="fab fa-instagram"></i> Instagram</span>
-                        <span class="time">5 days ago</span>
-                    </div>
-                    <div class="post-content">
-                        Looking for a reliable kitchen companion? The Mewe 450W blender is the perfect blend of power and performance. Designed to handle your daily grinding and blending tasks with ease, its 450W motor ensures smooth results every time.
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 29</span>
-                        <span><i class="far fa-comment"></i> 4</span>
-                        <span><i class="fas fa-tag"></i> #Blender #KitchenAppliances</span>
-                    </div>
-                </div>
-                <!-- Post 2 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform instagram"><i class="fab fa-instagram"></i> Instagram</span>
-                        <span class="time">6 days ago</span>
-                    </div>
-                    <div class="post-content">
-                        Beat the heat with the ultimate cooling solution. Whether you're at home or in the shop, the Leku Solar Standing Fan gives you powerful airflow powered by the sun. It's the perfect addition to your space – energy-free and eco-friendly!
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 14</span>
-                        <span><i class="far fa-comment"></i> 2</span>
-                        <span><i class="fas fa-tag"></i> #SolarFan #Cooling</span>
-                    </div>
-                </div>
-                <!-- Post 3 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform instagram"><i class="fab fa-instagram"></i> Instagram</span>
-                        <span class="time">A week ago</span>
-                    </div>
-                    <div class="post-content">
-                        Upgrade your home security to be as smart as it is reliable. Our solar security cameras come with their own high-efficiency solar panels, ensuring your home is monitored 24/7 without the need for constant power.
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 22</span>
-                        <span><i class="far fa-comment"></i> 5</span>
-                        <span><i class="fas fa-tag"></i> #Security #SolarCamera</span>
-                    </div>
-                </div>
-                <!-- Post 4 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform instagram"><i class="fab fa-instagram"></i> Instagram</span>
-                        <span class="time">A week ago</span>
-                    </div>
-                    <div class="post-content">
-                        Experience power and independence like never before. Whether you're powering up your home office, keeping your fans running, or ensuring your mobile devices stay charged, the iTel PowerTank 500W is the reliable backup you need.
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 22</span>
-                        <span><i class="far fa-comment"></i> 3</span>
-                        <span><i class="fas fa-tag"></i> #PowerBank #Solar</span>
-                    </div>
-                </div>
-                <!-- Post 5 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform facebook"><i class="fab fa-facebook"></i> Facebook</span>
-                        <span class="time">2 weeks ago</span>
-                    </div>
-                    <div class="post-content">
-                        Keep the celebration running cool. Our Ileya Premium Promo is still going strong, and you can enjoy exclusive deals on all our premium electronics, including our high-performance standing fans, until June 15, 2026.
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 10</span>
-                        <span><i class="far fa-comment"></i> 6</span>
-                        <span><i class="fas fa-tag"></i> #IleyaPromo #Deals</span>
-                    </div>
-                </div>
-                <!-- Post 6 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform facebook"><i class="fab fa-facebook"></i> Facebook</span>
-                        <span class="time">2 weeks ago</span>
-                    </div>
-                    <div class="post-content">
-                        Our Ileya Premium Promo is still going strong, and you can enjoy exclusive deals on all our premium electronics until June 15, 2026. Whether you need to upgrade your kitchen with a new gas cooker, fridge, or freezer – now is the time!
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 9</span>
-                        <span><i class="far fa-comment"></i> 4</span>
-                        <span><i class="fas fa-tag"></i> #Kitchen #Promo</span>
-                    </div>
-                </div>
-                <!-- Post 7 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform instagram"><i class="fab fa-instagram"></i> Instagram</span>
-                        <span class="time">2 weeks ago</span>
-                    </div>
-                    <div class="post-content">
-                        PROMO STILL ACTIVE. The savings don't stop here. Purchase any product from Mas Electronics Store today and enjoy a 5% discount on your purchase. Whether you're looking for a Blender, Grinder, Freezer, or Solar Fan – we've got you covered!
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 5</span>
-                        <span><i class="far fa-comment"></i> 2</span>
-                        <span><i class="fas fa-tag"></i> #Discount #Promo</span>
-                    </div>
-                </div>
-                <!-- Post 8 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform facebook"><i class="fab fa-facebook"></i> Facebook</span>
-                        <span class="time">3 weeks ago</span>
-                    </div>
-                    <div class="post-content">
-                        Upgrade your kitchen with our quality Blenders and Grinders, designed to make food preparation faster, easier, and more convenient. From blending smoothies and juices to grinding pepper, spices, and more – we have the perfect tool for you.
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 16</span>
-                        <span><i class="far fa-comment"></i> 8</span>
-                        <span><i class="fas fa-tag"></i> #KitchenUpgrade #Blenders</span>
-                    </div>
-                </div>
-                <!-- Post 9 -->
-                <div class="post-card fade-up">
-                    <div class="post-header">
-                        <span class="platform facebook"><i class="fab fa-facebook"></i> Facebook</span>
-                        <span class="time">3 weeks ago</span>
-                    </div>
-                    <div class="post-content">
-                        Stay Cool, Stay Comfortable. Say goodbye to heat and power interruptions with our high-quality Solar Fans. Whether at home, in the office, or at your shop, our Solar Fans provide reliable cooling power – even during power outages.
-                    </div>
-                    <div class="post-footer">
-                        <span><i class="far fa-heart"></i> 5</span>
-                        <span><i class="far fa-comment"></i> 1</span>
-                        <span><i class="fas fa-tag"></i> #SolarFan #Cooling</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<li><a href="reviews.html">Reviews</a></li>
 
-    <!-- ===== REVIEWS ===== -->
-    <section id="reviews" style="background:var(--secondary);">
-        <div class="container">
-            <h2 class="section-title fade-up">⭐ Customer Reviews</h2>
-            <p class="section-sub fade-up">What our customers say about MAS Electronics.</p>
-            <div class="reviews-grid">
-                <div class="review-card fade-up">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p>"MAS Electronics is my go-to for gadgets. Great prices and authentic products. The staff is very helpful and knowledgeable!"</p>
-                    <div class="author">– Adeola O.</div>
-                </div>
-                <div class="review-card fade-up">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p>"I bought a solar fan and a blender from here. Delivery was fast and everything worked perfectly. Highly recommend!"</p>
-                    <div class="author">– Chidi E.</div>
-                </div>
-                <div class="review-card fade-up">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
-                    <p>"Excellent customer service! They helped me choose the right security camera for my home. Will definitely return."</p>
-                    <div class="author">– Funmi K.</div>
-                </div>
-                <div class="review-card fade-up">
-                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                    <p>"The power station I bought is a lifesaver during outages. Best prices in Abeokuta for quality electronics!"</p>
-                    <div class="author">– Tunde A.</div>
-                </div>
-            </div>
-        </div>
-    </section>
+<li><a href="contact.html">Contact</a></li>
 
-    <!-- ===== CONTACT + MAP ===== -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title fade-up">📬 Get in Touch</h2>
-            <p class="section-sub fade-up">Visit us or send a message – we'd love to hear from you.</p>
-            <div class="contact-wrap">
-                <div class="contact-form fade-up">
-                    <h3>Send a Message</h3>
-                    <p>We'll respond within 24 hours.</p>
-                    <form id="contactForm">
-                        <input type="text" placeholder="Your Name" required />
-                        <input type="email" placeholder="Email Address" required />
-                        <input type="tel" placeholder="Phone Number" />
-                        <textarea placeholder="How can we help you?" required></textarea>
-                        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane" style="margin-right:10px;"></i>Send Message</button>
-                    </form>
-                    <div style="margin-top:16px; text-align:center; color:var(--text-muted); font-size:0.85rem;">
-                        <i class="fas fa-phone" style="color:var(--accent);"></i> Call: 0803 675 8595 &nbsp;|&nbsp; <i class="fab fa-whatsapp" style="color:#25d366;"></i> WhatsApp: 0803 675 8595
-                    </div>
-                </div>
-                <div class="map-wrap fade-up">
-                    <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.673445103833!2d3.324337!3d7.150047!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103a4f1f2b0a0e9f%3A0x7c5b4b4b4b4b4b4b!2sAke%2C%20Abeokuta%2C%20Ogun%20State!5e0!3m2!1sen!2sng!4v1710000000000"
-                    allowfullscreen=""
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    title="MAS Electronics Location">
-                </iframe>
-            </div>
-        </div>
+</ul>
 
-        <!-- Social Links -->
-        <div class="social-links fade-up" style="margin-top:48px;">
-            <a href="https://www.facebook.com/maselectronicss/" target="_blank" class="facebook" aria-label="Facebook">
-                <i class="fab fa-facebook-f"></i>
-            </a>
-            <a href="https://www.instagram.com/maselectronicsstore0/" target="_blank" class="instagram" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-        </div>
-    </div>
+<div class="menu-btn">
+
+<i class="fa-solid fa-bars"></i>
+
+</div>
+
+</nav>
+
+</header>
+
+<!--================ HERO SECTION ================-->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Your Trusted Home For Quality Electronics</h1>
+
+<p>
+
+Discover premium refrigerators, televisions,
+
+air conditioners, generators,
+
+washing machines and many more
+
+at unbeatable prices.
+
+</p>
+
+<a href="products.html" class="btn">
+
+Browse Products
+
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="assets/images/hero.png" alt="Electronics">
+
+</div>
+
 </section>
 
-<!-- ===== FOOTER ===== -->
+<!--================ CATEGORIES ================-->
+
+<section class="categories">
+
+<h2>Shop By Category</h2>
+
+<div class="category-grid">
+
+<a href="refrigerators.html" class="card">
+
+<img src="assets/images/categories/refrigerator.jpg">
+
+<h3>Refrigerators</h3>
+
+</a>
+
+<a href="ac.html" class="card">
+
+<img src="assets/images/categories/ac.jpg">
+
+<h3>Air Conditioners</h3>
+
+</a>
+
+<a href="generators.html" class="card">
+
+<img src="assets/images/categories/generator.jpg">
+
+<h3>Generators</h3>
+
+</a>
+
+<a href="washing-machines.html" class="card">
+
+<img src="assets/images/categories/washing.jpg">
+
+<h3>Washing Machines</h3>
+
+</a>
+
+<a href="televisions.html" class="card">
+
+<img src="assets/images/categories/tv.jpg">
+
+<h3>Televisions</h3>
+
+</a>
+
+<a href="fans.html" class="card">
+
+<img src="assets/images/categories/fan.jpg">
+
+<h3>Fans</h3>
+
+</a>
+
+<a href="water-heaters.html" class="card">
+
+<img src="assets/images/categories/heater.jpg">
+
+<h3>Water Heaters</h3>
+
+</a>
+
+<a href="irons.html" class="card">
+
+<img src="assets/images/categories/iron.jpg">
+
+<h3>Electric Irons</h3>
+
+</a>
+
+<a href="blenders.html" class="card">
+
+<img src="assets/images/categories/blender.jpg">
+
+<h3>Blenders</h3>
+
+</a>
+
+</div>
+
+</section>
+
+<!--================ WHY CHOOSE US ================-->
+
+<section class="why">
+
+<h2>Why Choose Mass Electronics?</h2>
+
+<div class="why-grid">
+
+<div class="why-card">
+
+<i class="fa-solid fa-award"></i>
+
+<h3>Original Products</h3>
+
+<p>We sell only quality brand-new electronics.</p>
+
+</div>
+
+<div class="why-card">
+
+<i class="fa-solid fa-shield"></i>
+
+<h3>6 Months Warranty</h3>
+
+<p>Every product comes with a 6-month warranty.</p>
+
+</div>
+
+<div class="why-card">
+
+<i class="fa-solid fa-headset"></i>
+
+<h3>Customer Support</h3>
+
+<p>Friendly support before and after every purchase.</p>
+
+</div>
+
+</div>
+
+</section>
+
 <footer>
-    <div class="container">
-        <a href="#" class="logo">MAS<span>.</span></a>
-        <div class="footer-nav">
-            <a href="#home">Home</a>
-            <a href="#blenders">Blenders</a>
-            <a href="#fans">Solar Fans</a>
-            <a href="#cameras">Security</a>
-            <a href="#power">Power</a>
-            <a href="#kitchen">Kitchen</a>
-            <a href="#deals">Deals</a>
-            <a href="#posts">Updates</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <div class="copy">
-            &copy; 2026 <span>MAS Electronics</span> — All rights reserved.
-        </div>
-        <div style="margin-top:8px; color:var(--text-muted); font-size:0.75rem;">
-            Store 1, Bus Stop, opposite flyover, Sapon, Ago-Oko, Ake, Abẹ́òkúta 110101, Ogun State
-        </div>
-    </div>
+
+<h2>Mass Electronics</h2>
+
+<p>
+
+Store 1, Bus Stop, directly opposite the flyover,
+
+Sapon, Ago-Oko, Ake,
+
+Abeokuta, Ogun State.
+
+</p>
+
+<p>
+
+Phone:
+
+<a href="tel:+2348036758595">
+
+0803 675 8595
+
+</a>
+
+</p>
+
+<p>
+
+© 2026 Mass Electronics.
+
+All Rights Reserved.
+
+</p>
+
 </footer>
 
-<!-- ===== JAVASCRIPT ===== -->
-<script>
-    (function() {
-        'use strict';
-
-        // ===== NAV TOGGLE =====
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-        const overlay = document.getElementById('navOverlay');
-
-        function toggleNav() {
-            hamburger.classList.toggle('open');
-            navLinks.classList.toggle('open');
-            overlay.classList.toggle('open');
-            document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-        }
-
-        hamburger.addEventListener('click', toggleNav);
-        overlay.addEventListener('click', toggleNav);
-
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (navLinks.classList.contains('open')) toggleNav();
-            });
-        });
-
-        // ===== FADE-UP ON SCROLL =====
-        const fadeEls = document.querySelectorAll('.fade-up');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-        fadeEls.forEach(el => observer.observe(el));
-
-        // ===== MUSIC PLAYER =====
-        const musicBtn = document.getElementById('music-toggle');
-        let audioCtx = null;
-
-        function initAudio() {
-            if (audioCtx) return;
-            try {
-                audioCtx = new(window.AudioContext || window.webkitAudioContext)();
-                const masterGain = audioCtx.createGain();
-                masterGain.gain.value = 0.08;
-                masterGain.connect(audioCtx.destination);
-
-                const osc1 = audioCtx.createOscillator();
-                const gain1 = audioCtx.createGain();
-                osc1.type = 'sine';
-                osc1.frequency.value = 174.61;
-                gain1.gain.value = 0.5;
-                osc1.connect(gain1);
-                gain1.connect(masterGain);
-
-                const osc2 = audioCtx.createOscillator();
-                const gain2 = audioCtx.createGain();
-                osc2.type = 'sine';
-                osc2.frequency.value = 261.63;
-                gain2.gain.value = 0.35;
-                osc2.connect(gain2);
-                gain2.connect(masterGain);
-
-                const osc3 = audioCtx.createOscillator();
-                const gain3 = audioCtx.createGain();
-                osc3.type = 'sine';
-                osc3.frequency.value = 392.00;
-                gain3.gain.value = 0.2;
-                osc3.connect(gain3);
-                gain3.connect(masterGain);
-
-                const lfo = audioCtx.createOscillator();
-                const lfoGain = audioCtx.createGain();
-                lfo.type = 'sine';
-                lfo.frequency.value = 0.3;
-                lfoGain.gain.value = 8;
-                lfo.connect(lfoGain);
-                lfoGain.connect(osc1.frequency);
-                lfoGain.connect(osc2.frequency);
-                lfoGain.connect(osc3.frequency);
-
-                osc1.start();
-                osc2.start();
-                osc3.start();
-                lfo.start();
-
-                audioCtx._nodes = { osc1, osc2, osc3, lfo, masterGain };
-                audioCtx._started = true;
-            } catch (e) {
-                console.warn('Audio init error:', e);
-            }
-        }
-
-        function toggleMusic() {
-            if (!audioCtx) {
-                initAudio();
-                if (!audioCtx) return;
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume().then(() => {
-                    musicBtn.classList.remove('paused');
-                    musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
-                });
-            } else if (audioCtx.state === 'running') {
-                audioCtx.suspend().then(() => {
-                    musicBtn.classList.add('paused');
-                    musicBtn.innerHTML = '<i class="fas fa-music"></i>';
-                });
-            } else {
-                audioCtx.resume().then(() => {
-                    musicBtn.classList.remove('paused');
-                    musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
-                });
-            }
-        }
-
-        musicBtn.addEventListener('click', toggleMusic);
-
-        document.addEventListener('click', function initOnFirstClick() {
-            if (!audioCtx) {
-                initAudio();
-            }
-            document.removeEventListener('click', initOnFirstClick);
-        }, { once: true });
-
-        // ===== CONTACT FORM =====
-        const form = document.getElementById('contactForm');
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const btn = form.querySelector('.btn-primary');
-            const original = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            btn.disabled = true;
-
-            setTimeout(() => {
-                btn.innerHTML = '<i class="fas fa-check"></i> Sent!';
-                setTimeout(() => {
-                    btn.innerHTML = original;
-                    btn.disabled = false;
-                    form.reset();
-                }, 2000);
-            }, 1500);
-        });
-
-        // ===== SMOOTH SCROLL =====
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    e.preventDefault();
-                    const offset = 80;
-                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top, behavior: 'smooth' });
-                }
-            });
-        });
-
-        // ===== NAVBAR SHADOW =====
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 60) {
-                navbar.style.boxShadow = '0 4px 40px rgba(0,0,0,0.5)';
-                navbar.style.borderBottomColor = 'rgba(0,212,255,0.15)';
-            } else {
-                navbar.style.boxShadow = 'none';
-                navbar.style.borderBottomColor = 'rgba(0,212,255,0.08)';
-            }
-        });
-
-    })();
-</script>
+<script src="assets/js/script.js"></script>
 
 </body>
-</html>8
+
+</html>
